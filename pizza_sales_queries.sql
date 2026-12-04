@@ -5,8 +5,7 @@
 -- pizza_ingredients, pizza_name
 --
 -- Import the CSV into a table named pizza_sales.
--- If your imported table contains the fully blank "Unnamed: 12" column,
--- it can be omitted from analysis.
+-- The cleaned CSV has 12 columns; the original fully blank column was removed.
 
 -- 1. Inspect the data
 SELECT COUNT(*) AS row_count,
