@@ -1,172 +1,94 @@
 # 🍕 Pizza Sales Analysis
 
-An end-to-end Data Analytics project focused on analyzing pizza sales data to understand revenue performance, order trends, product performance, and customer ordering patterns.
+An end-to-end sales analysis project using **MySQL, Excel and Power BI** to explore revenue, order behaviour, product performance and peak ordering periods.
 
-## 📌 Project Overview
+## Project overview
 
-This project analyzes pizza sales data using MySQL, Microsoft Excel, and Power BI to transform sales data into meaningful business insights.
+This project uses a year of pizza sales records to answer practical business questions:
 
-The analysis focuses on key sales KPIs, product performance, pizza category and size analysis, daily revenue trends, and peak ordering periods.
+- How much revenue was generated?
+- How many orders and pizzas were sold?
+- What is the average order value?
+- Which pizzas and categories perform best?
+- Which hours have the most orders?
+- How do sales vary by day, month and pizza size?
 
-## 🎯 Business Objective
+## Dataset
 
-The objective of this project is to analyze pizza sales performance and identify patterns related to:
+- **Rows:** 48,620
+- **Period:** 1 January 2015 – 31 December 2015
+- **Fields:** order and pizza identifiers, quantity, date/time, unit price, total price, size, category, ingredients and pizza name.
+- The uploaded CSV contains one fully blank extra column (`Unnamed: 12`); it is excluded from the SQL analysis.
 
-- Overall revenue and sales performance
-- Total orders and pizzas sold
-- Average order value
-- Pizza category performance
-- Pizza size performance
-- Top-selling pizza products
-- Daily sales and revenue trends
-- Peak ordering hours
+## Tools
 
-## 🛠️ Tools & Technologies
+- **MySQL 8+:** SQL queries, aggregations, date/time analysis and KPI calculations
+- **Microsoft Excel:** data review and preparation
+- **Power BI:** interactive dashboard and visual reporting
 
-- MySQL / SQL - Data querying and analysis
-- Microsoft Excel - Data preparation and exploration
-- Power BI - Dashboard development and data visualization
+## Key results from the supplied CSV
 
-## 🔄 Project Workflow
+| KPI | Result |
+|---|---:|
+| Total revenue | **$817,860.05** |
+| Total orders | **21,350** |
+| Pizzas sold | **49,574** |
+| Average order value | **$38.31** |
+| Average pizzas per order | **2.32** |
+| Top pizza by quantity | **The Classic Deluxe Pizza (2,453)** |
+| Busiest order hour | **12:00 PM (2,520 orders)** |
 
-Raw Sales Data → Data Cleaning & Preparation → SQL Analysis → KPI & Trend Analysis → Power BI Dashboard → Business Insights
+*These figures were recalculated from the CSV supplied for this project. Revenue is the sum of the dataset's `total_price` field.*
 
-## 📊 Key KPIs
+## Repository contents
 
-- Total Revenue
-- Total Orders
-- Total Pizzas Sold
-- Average Order Value
-- Average Pizzas per Order
-- Daily Revenue
-- Sales by Pizza Category
-- Sales by Pizza Size
-- Top-Selling Pizzas
-- Peak Ordering Hours
+- `README.md` — project overview, methodology and results
+- `pizza_sales_queries.sql` — MySQL analysis queries
+- `cleaned_pizza_sales.csv` — cleaned dataset (see upload note below)
+- `pizza_sales_powerbi_dashboard.pbix` — Power BI dashboard
+- `Screenshot home page .png` — dashboard overview
+- `Screenshot Best and Worst sellers.png` — product performance view
 
-## 🔎 SQL Analysis
+## SQL analysis
 
-MySQL was used to perform structured analysis of the pizza sales dataset and calculate business-focused metrics.
+The query file covers:
 
-The analysis includes:
+1. Dataset row count and data-quality checks
+2. Overall KPIs
+3. Monthly revenue and day-of-week performance
+4. Revenue and quantity by category and size
+5. Top and bottom pizzas by quantity
+6. Top pizzas by revenue
+7. Hourly order trends and peak hour
+8. Average order value by month
+9. Category revenue contribution
+10. Multi-pizza orders and daily revenue
 
-- Total revenue calculation
-- Total orders and pizzas sold
-- Average Order Value
-- Average pizzas per order
-- Revenue by pizza category
-- Sales by pizza category
-- Sales by pizza size
-- Daily revenue trends
-- Hourly order and sales analysis
-- Top-selling pizza products
+**How to run:** Import the CSV into MySQL as a table named `pizza_sales`, then run the statements in `pizza_sales_queries.sql`. The date strings are parsed with `STR_TO_DATE(..., '%d-%m-%Y')`.
 
-### SQL Concepts Used
+## Dashboard preview
 
-- SELECT
-- SUM()
-- COUNT()
-- AVG()
-- DISTINCT
-- GROUP BY
-- ORDER BY
-- Date and time functions
-- Aggregate functions
+### Overview
+![Pizza sales dashboard overview](Screenshot%20home%20page%20.png)
 
-The SQL query file will be added to the repository after final validation.
+### Best and worst sellers
+![Pizza best and worst sellers](Screenshot%20Best%20and%20Worst%20sellers.png)
 
-## 📈 Power BI Dashboard
+## What I practised
 
-The Power BI dashboard provides an interactive view of pizza sales performance and helps visualize key business metrics.
+- Reviewing and preparing a structured sales dataset
+- Writing SQL queries with aggregate functions, grouping, sorting, CTEs and date/time functions
+- Defining business KPIs
+- Comparing product, category and size performance
+- Presenting findings through a Power BI dashboard
 
-### Dashboard Areas
+## Limitations
 
-- Sales and revenue KPIs
-- Daily revenue trends
-- Pizza category performance
-- Pizza size performance
-- Top-selling pizza products
-- Peak ordering hours
-- Interactive data exploration
+The dataset contains sales values but no ingredient costs or operating expenses. Therefore, this project reports **revenue and sales performance**, not profit or profitability.
 
-A dashboard screenshot will be added to this repository as a visual preview.
+## About
 
-## 📂 Repository Files
+**Aman** — aspiring Data Analyst
 
-- README.md - Project documentation
-- cleaned_pizza_sales.csv - Cleaned pizza sales dataset
-- pizza_sales_powerbi_dashboard.pbix - Power BI dashboard
-- pizza_sales_queries.sql - SQL analysis queries, to be added after final validation
+Skills practised in this project: SQL, Excel and Power BI.
 
-## 🧹 Data Preparation
-
-The dataset was prepared for analysis and reporting before being used for SQL and Power BI.
-
-The preparation process focused on:
-
-- Reviewing the dataset structure
-- Checking data consistency
-- Preparing fields for analysis
-- Creating a cleaned dataset for reporting
-
-## 💡 Business Insights
-
-The analysis is designed to help identify:
-
-- Overall sales and revenue performance
-- Product and category performance
-- Popular pizza sizes
-- Daily sales patterns
-- High-demand ordering periods
-- Ordering patterns based on quantity and order timing
-
-The final insights are based on the analyzed dataset and dashboard results.
-
-## 🎓 Key Learning Outcomes
-
-Through this project, I practiced:
-
-- Data cleaning and preparation
-- SQL-based data analysis
-- KPI calculation
-- Data aggregation
-- Exploratory data analysis
-- Power BI dashboard development
-- Data visualization
-- Business-focused analysis
-- Converting sales data into meaningful insights
-
-## 🚀 Project Outcome
-
-This project demonstrates an end-to-end Data Analytics workflow, from data preparation and SQL analysis to interactive Power BI dashboard development.
-
-It showcases how sales data can be transformed into structured analysis and visual insights for data-driven business understanding.
-
-## 🔮 Future Improvements
-
-- Advanced time-based analysis
-- Customer segmentation
-- Profitability analysis if cost data is available
-- Automated data refresh
-- Additional Power BI interactivity
-- Exploring additional analytical techniques using Python
-
-## 👨‍💻 About Me
-
-Aman
-
-Aspiring Data Analyst
-
-Skills: SQL | Excel | Power BI | Tableau | Statistics
-
-Currently building practical Data Analytics projects and strengthening my skills in data analysis, visualization, and business intelligence.
-
-## 📌 Project Status
-
-Portfolio Project - SQL documentation pending final validation
-
-This project was developed as part of my practical Data Analytics portfolio.
-
----
-
-Thank you for visiting this project.
