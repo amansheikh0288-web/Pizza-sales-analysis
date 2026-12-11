@@ -1,6 +1,10 @@
 # 🍕 Pizza Sales Analysis
 
-An end-to-end sales analysis project using **MySQL, Excel and Power BI** to explore revenue, order behaviour, product performance and peak ordering periods.
+<p align="center">
+  <strong>End-to-end data analysis with MySQL, Excel, and Power BI</strong>
+</p>
+
+An analytical case study exploring revenue, order behaviour, product performance, customer ordering patterns, and peak sales periods.
 
 ## Project Overview
 
